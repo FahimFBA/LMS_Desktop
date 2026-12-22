@@ -12,6 +12,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import java.io.IOException;
+import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
@@ -125,6 +126,8 @@ public class ClientController {
         try
         {
             sInput  = new ObjectInputStream(socket.getInputStream());
+            // the server only ever sends Strings, so reject every other class
+            sInput.setObjectInputFilter(ObjectInputFilter.Config.createFilter("maxdepth=5;!*"));
             sOutput = new ObjectOutputStream(socket.getOutputStream());
         }
         catch (IOException eIO) {

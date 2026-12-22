@@ -2,6 +2,7 @@ package com.lms.lmsdesktop.chat;
 
 
 import java.io.IOException;
+import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
@@ -11,6 +12,10 @@ import java.util.ArrayList;
 import java.util.Date;
 
 public class Server {
+    // clients may only send Strings (always permitted) and ChatMessage objects
+    private static final ObjectInputFilter INPUT_FILTER = ObjectInputFilter.Config.createFilter(
+            "maxdepth=5;com.lms.lmsdesktop.chat.ChatMessage;!*");
+
     // a unique ID for each connection
     private static int uniqueId;
     // an ArrayList to keep the list of the Client
@@ -180,6 +185,7 @@ public class Server {
                 // create output first
                 sOutput = new ObjectOutputStream(socket.getOutputStream());
                 sInput  = new ObjectInputStream(socket.getInputStream());
+                sInput.setObjectInputFilter(INPUT_FILTER);
                 // read the username
                 username = (String) sInput.readObject();
                 serverController.addUser(username);

@@ -1,5 +1,8 @@
 # LMS Desktop
 
+> [!IMPORTANT]
+> **This repository is archived and no longer maintained.** It is kept as a read-only reference. No further features, bug fixes, or security updates will be released, and issues and pull requests are closed to new activity. You are welcome to fork it.
+
 A desktop application that lets the faculties, students and admin to interact with their privilege and responsibilities.
 
 A video demonstration is available [here](https://www.youtube.com/watch?v=S84QZHBzVUI).
@@ -30,12 +33,21 @@ A video demonstration is available [here](https://www.youtube.com/watch?v=S84QZH
 >
 > ![allow multiple instance](./img/allowmultipleinstance.png)
 
+- Install JDK 19 or newer.
 - Clone the repository `git clone https://github.com/FahimFBA/LMS_Desktop.git`
-- Open it in VS Code or IntelliJ IDEA. Recommending the IntelliJ IDEA.
-- Install all libraries from `lib` folder.
-- Import the database `sql` from `src/resources/database/student_signup.sql` to any client. I prefer MySQL Workbench. Alter its password to `1234` or `root`.
+- Open it in VS Code or IntelliJ IDEA as a Maven project. Recommending the IntelliJ IDEA.
+- Let Maven download the dependencies declared in `pom.xml`, or run `./mvnw compile` (`mvnw.cmd compile` on Windows). Do not use the JAR files in the `lib` folder: they are outdated and some have known vulnerabilities.
+- Import the database `sql` from `src/resources/database/student_signup.sql` to any client. I prefer MySQL Workbench. The application connects to `localhost` as user `root` with password `root`.
 - Run `src/main/java/com/lms/lmsdesktop/MainApplication.java` to launch the application.
 - Have fun!
+
+## Security Notes
+
+This is a student project meant for learning and local demos. Do not deploy it or use it with real data. These limitations remain in the archived version:
+
+- User passwords are stored and compared in plain text.
+- The database credentials and the admin login are hardcoded in the source.
+- The chat traffic is not encrypted, and chat users are not authenticated.
 
 ## Technologies
 
